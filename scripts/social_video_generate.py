@@ -166,9 +166,84 @@ THEMES = [
 
 SNOW_MONTHS = {12, 1, 2, 3}
 
+CHRISTMAS_PAGE = "https://slantedstone.com/blog/posts/poconos-christmas-new-year-cabin/"
+
+# What time of year it is *commercially*, which is not the same as which season
+# the photos look like. Season alone used to be the only date context the
+# caption prompt had, and because month 11 maps to "Fall", the 25 November 2026
+# run sold Thanksgiving week as a "fall getaway" with #FallEscape while the
+# Christmas page was already live.
+#
+# Checked in order, first match wins, so narrow windows come before wide ones.
+# `page` is a real URL on the site for that occasion, or None. Windows are
+# inclusive and may wrap the year end.
+OCCASIONS = [
+    ("new_year", "New Year's Eve and New Year", (12, 30), (1, 2), CHRISTMAS_PAGE,
+     "New Year in the house, quietly: the most in-demand nights of the year. A kitchen "
+     "to cook in, the game loft, the hot tub at midnight. A family or two couples "
+     "seeing the year in, never a party."),
+    ("twixmas", "the quiet week between Christmas and New Year", (12, 27), (12, 29), CHRISTMAS_PAGE,
+     "The in-between week, when nobody is really working. Snow is usually down and "
+     "these nights ask noticeably less than Christmas or New Year."),
+    ("christmas", "Christmas", (12, 23), (12, 26), CHRISTMAS_PAGE,
+     "Christmas in the house: Christmas morning in the great room by the stone "
+     "fireplace, under the 12 ft flocked tree, rather than split across a hotel "
+     "corridor."),
+    ("christmas_runup", "the run-up to Christmas", (12, 1), (12, 22), CHRISTMAS_PAGE,
+     "The weeks before Christmas, decorated: a 12 ft flocked tree, flocked garland on "
+     "the mantel, a big flocked wreath on the stone fireplace wall. The sauna and hot "
+     "tub are the draw, and these are the cheapest nights of the holiday fortnight. "
+     "This is the window we are actively trying to fill."),
+    ("thanksgiving", "Thanksgiving week and the turn into the holidays", (11, 20), (11, 30), None,
+     "Thanksgiving and the start of the holiday season. This is no longer a fall or "
+     "autumn trip: write it as the beginning of winter and the holidays."),
+    ("valentines", "Valentine's weekend", (2, 10), (2, 15), None,
+     "A couples angle works, but the house sleeps eight, so two couples or a group "
+     "of friends is the more honest pitch than a romantic getaway for two."),
+    ("ski", "ski season, midweek", (1, 3), (2, 29), None,  # 29 so a leap year is covered
+     "Deep winter, and sell MIDWEEK nights: the owners keep winter weekends for family "
+     "use, so a weekend pitch sends people at dates they cannot book. Jack Frost, Big "
+     "Boulder and Camelback are all 20 minutes out, Camelback runs snow tubing for the "
+     "group that does not all ski, and the sauna and hot tub are what you come back to."),
+    ("late_ski", "the end of ski season, midweek", (3, 1), (3, 31), None,
+     "Late-season snow, thinner crowds, the first mild days. Still sell MIDWEEK: "
+     "weekends are blocked for the owners' own use through the winter."),
+    ("spring", "spring", (4, 1), (5, 31), None,
+     "Green coming back to the forest, walks at Tobyhanna State Park and Bradys Lake, "
+     "and the quietest rates of the year."),
+    ("july4", "the Fourth of July", (7, 1), (7, 7), None,
+     "Independence Day week: a group holiday, the firepit and s'mores station, and "
+     "the lake. One of the busiest weeks of the summer."),
+    ("summer", "summer", (6, 1), (8, 31), None,
+     "Kalahari's indoor waterpark 14 minutes away, hiking trails straight from the "
+     "house, long evenings at the firepit with the s'mores kit. Peak family season."),
+    ("foliage", "peak fall foliage", (9, 15), (10, 31), None,
+     "Leaf season in the Poconos, the one time of year the forest views sell "
+     "themselves. Fall and autumn language is correct here."),
+    ("early_fall", "early fall", (9, 1), (9, 14), None,
+     "The turn from summer into fall: warm days, cool nights, the first colour."),
+    ("late_fall", "late fall", (11, 1), (11, 19), None,
+     "Bare trees, cold nights, the quiet shoulder before the holidays. Sauna and "
+     "hot tub weather."),
+]
+
 # --------------------------------------------------------------------------- #
 # Date context
 # --------------------------------------------------------------------------- #
+
+def in_window(md: tuple[int, int], start: tuple[int, int], end: tuple[int, int]) -> bool:
+    """Inclusive date window on (month, day), which may wrap the year end."""
+    if start <= end:
+        return start <= md <= end
+    return md >= start or md <= end
+
+
+def occasion_for(month: int, day: int) -> dict | None:
+    for key, label, start, end, page, angle in OCCASIONS:
+        if in_window((month, day), start, end):
+            return {"key": key, "label": label, "page": page, "angle": angle}
+    return None
+
 
 def build_context() -> dict:
     now = datetime.now(timezone.utc)
@@ -195,6 +270,7 @@ def build_context() -> dict:
         "day_of_year": now.timetuple().tm_yday,
         "season": season,
         "snow": snow,
+        "occasion": occasion_for(month_num, now.day),
     }
 
 # --------------------------------------------------------------------------- #
@@ -361,9 +437,11 @@ def assemble(pieces: list[Path], hook_text: str, dst: Path) -> None:
 # Caption + shot plan via Claude
 # --------------------------------------------------------------------------- #
 
-CAPTION_PROMPT_TEMPLATE = """Today is {day}, {month} {date}, {year}. Season: {season}.
+CAPTION_PROMPT_TEMPLATE = """Today is {day}, {month} {date}, {year}.
 
 You are the social media manager for Slanted Stone Chalet, a luxury vacation rental in Pocono Pines, PA.
+
+{occasion_block}
 
 PROPERTY AMENITIES:
 - Finnish barrel sauna
@@ -395,7 +473,7 @@ image-to-video model.
 
 1. HOOK LINE. Write one hook line that appears on screen over shot 1 for under 3 seconds.
    It must stop the scroll: specific, concrete, about what a guest gets or feels, and true
-   for this season and for what shot 1 shows. 3 to 7 words. No hashtags, no emoji, no
+   for TODAY'S OCCASION and for what shot 1 shows. 3 to 7 words. No hashtags, no emoji, no
    exclamation marks, no prices.
    Good: "Hot tub. Snowfall. No plans." / "Your group's new favorite cabin" /
    "15 minutes from Camelback's slopes". Bad: "Welcome to Slanted Stone Chalet",
@@ -418,7 +496,26 @@ image-to-video model.
   windows. Camera holds steady."
 
 3. CAPTIONS. Captions should feel like a human host, not a marketing bot, and should fit
-   what the shots actually show and the season.
+   what the shots actually show and TODAY'S OCCASION.
+   - Never name a season that contradicts the occasion. No "fall getaway" or "#FallEscape"
+     in Thanksgiving week or December, no "winter escape" in July.
+   - Never put a price, a nightly rate or a minimum-stay number in a caption. They go stale
+     and the live rate table on the site is the only honest source.
+   - Instagram captions must not contain a URL; links are not clickable there. Use hashtags.
+
+   HARD RULES. These are about not promising what a guest will not find, so they
+   outrank style:
+   - NEVER mention or imply a lake club, lake or beach access, a dock, a marina or any
+     membership. Guests get none of it, and hinting at it causes complaints on arrival.
+     Nearby public places are fine by name: Tobyhanna State Park, Bradys Lake.
+   - Holiday decorations are INDOORS ONLY: a 12 ft flocked tree, flocked garland on the
+     mantel, a large flocked wreath on the stone fireplace wall. Never promise outdoor
+     lights, a lit facade or decorations outside.
+   - Firewood is NOT supplied. There is no garage, no shed and no lower level.
+   - Calm and cozy, for families and couples. Never a party, never drinking, never a
+     "big group blowout". Party bookings are screened out, so the copy must not invite them.
+   - Through the winter the owners keep most weekends for their own use, so winter captions
+     sell MIDWEEK nights. Never write "the perfect winter weekend".
 
 Output EXACTLY this JSON, nothing else:
 {{
@@ -497,10 +594,40 @@ def call_claude(content: list[dict], api_key: str) -> dict:
     return json.loads(text)
 
 
+def occasion_block(ctx: dict) -> str:
+    """The commercial frame for today's copy.
+
+    Deliberately stated before the amenities and ahead of the season: the
+    occasion is how the stay is sold, the season only describes what the shots
+    look like. Keeping them apart is what stops a December video being pitched
+    as a fall getaway.
+    """
+    occ = ctx.get("occasion")
+    if not occ:
+        return (
+            f"TODAY'S OCCASION: none in particular, so sell the season.\n"
+            f"The shots look like: {ctx['season']}."
+        )
+    lines = [
+        f"TODAY'S OCCASION: {occ['label']}.",
+        f"Angle: {occ['angle']}",
+        f"The shots look like: {ctx['season']}. That describes the footage, not how you "
+        f"sell the stay — lead with the occasion.",
+    ]
+    if occ["page"]:
+        lines.append(
+            f"There is a page on the site for this occasion: {occ['page']}\n"
+            f"The Facebook and Google Business captions may link to it instead of the "
+            f"homepage. The Instagram caption must not include it."
+        )
+    return "\n".join(lines)
+
+
 def generate_plan(ctx: dict, shots: list[dict], theme: str, api_key: str) -> dict:
     prompt = CAPTION_PROMPT_TEMPLATE.format(
         day=ctx["day"], month=ctx["month"], date=ctx["date"].split("-")[-1],
         year=ctx["year"], season=ctx["season"], theme=theme,
+        occasion_block=occasion_block(ctx),
         count=len(shots), seconds=SHOT_SECONDS, shot_list=describe_shots(shots),
         prompt_slots=", ".join(f'"shot {i} prompt or empty"' for i in range(1, len(shots) + 1)),
     )
