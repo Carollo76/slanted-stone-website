@@ -221,6 +221,21 @@ nav.scrolled .hamburger span{background:var(--ink)}
 .scroll-indicator svg{animation:bobble 2s ease-in-out infinite}
 @keyframes bobble{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
+/* HOLIDAY VIDEO */
+.holiday-video{padding:5rem 0 0;text-align:center}
+.holiday-video__link{display:block;border-radius:4px;overflow:hidden;background:var(--cream3);box-shadow:0 12px 32px rgba(28,26,23,.18)}
+.holiday-video__player{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.holiday-video__frame{position:relative}
+.holiday-video__sound{position:absolute;right:1rem;bottom:1rem;background:rgba(28,26,23,.72);color:var(--white);border:1px solid rgba(253,250,245,.35);font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:.6rem 1.1rem;border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s}
+.holiday-video__sound:hover{background:var(--ink);border-color:var(--gold2)}
+.holiday-video__note{font-size:.8rem;color:var(--muted);margin:.8rem 0 1.6rem}
+.holiday-video__btn{display:inline-block;background:#8c141c;color:var(--white);border:1px solid var(--gold2);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:1.1rem 3rem;border-radius:2px;transition:background .2s}
+.holiday-video__btn:hover{background:#a51c26}
+@media (prefers-reduced-motion:reduce){
+  .holiday-video__player,.holiday-video__sound{display:none}
+  .holiday-video__link{background:url('video/christmas-poster.jpg') center/cover;aspect-ratio:16/9}
+}
+
 /* ABOUT */
 .about{padding:7rem 0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
@@ -375,6 +390,22 @@ footer ul a:hover{color:var(--gold2)}
   <div class="scroll-indicator">
     <span>Scroll</span>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="rgba(253,250,245,.4)" stroke-width="1.2"/></svg>
+  </div>
+</section>
+
+<!-- HOLIDAY VIDEO -->
+<section class="holiday-video">
+  <div class="container fade-in">
+    <div class="holiday-video__frame">
+      <a href="https://slantedstone.bookeddirectly.host/property/c72709?utm_content=holiday_video" target="_blank" rel="noopener noreferrer" class="holiday-video__link" aria-label="Book your holiday stay at Slanted Stone Chalet">
+        <video class="holiday-video__player" autoplay muted loop playsinline preload="metadata" poster="video/christmas-poster.jpg">
+          <source src="video/christmas-2026.mp4" type="video/mp4">
+        </video>
+      </a>
+      <button type="button" class="holiday-video__sound" aria-pressed="false">Play Music</button>
+    </div>
+    <p class="holiday-video__note">AI-styled holiday scene. The room is shown as it really is.</p>
+    <a href="https://slantedstone.bookeddirectly.host/property/c72709?utm_content=holiday_video_btn" target="_blank" rel="noopener noreferrer" class="holiday-video__btn">Book Your Holiday Stay</a>
   </div>
 </section>
 
@@ -691,6 +722,19 @@ const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 80);
 });
+
+// Holiday video music. Browsers refuse to autoplay video with sound, so it
+// starts muted and the visitor turns the music on.
+const holidayVideo = document.querySelector('.holiday-video__player');
+const holidaySound = document.querySelector('.holiday-video__sound');
+if (holidayVideo && holidaySound) {
+  holidaySound.addEventListener('click', () => {
+    holidayVideo.muted = !holidayVideo.muted;
+    if (!holidayVideo.muted) holidayVideo.play().catch(() => {});
+    holidaySound.textContent = holidayVideo.muted ? 'Play Music' : 'Mute Music';
+    holidaySound.setAttribute('aria-pressed', String(!holidayVideo.muted));
+  });
+}
 
 // Hamburger menu
 const hamburger = document.querySelector('.hamburger');
