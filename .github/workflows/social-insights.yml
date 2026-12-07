@@ -1,0 +1,49 @@
+name: Weekly Social Insights
+
+# Read-only pull of Facebook + Instagram post/Reel performance for the last 28 days.
+# Saves data/social-insights/<date>.json; Apollo (OpenBot) reads it Monday morning
+# and writes reports/social/<date>.md, which post-social-report.yml sends to Slack.
+# data/ is outside the Deploy paths, so this never redeploys the site.
+
+on:
+  schedule:
+    # Sunday ~11pm ET (Monday 04:00 UTC).
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-insights
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pull Facebook + Instagram insights (read-only)
+        env:
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python scripts/social_insights.py
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/social-insights/
+          if git diff --cached --quiet; then
+            echo "No new snapshot to commit."
+            exit 0
+          fi
+          git commit -m "Social insights snapshot ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin main
+          git push

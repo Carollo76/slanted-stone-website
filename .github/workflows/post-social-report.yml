@@ -1,0 +1,41 @@
+name: Post Social Report to Slack
+
+# Apollo (OpenBot) commits reports/social/<date>.md every Monday ~9am ET.
+# This posts that report to Slack #social through the existing SLACK_WEBHOOK_SOCIAL.
+# reports/ is outside the Deploy paths, so it never redeploys the site.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reports/social/*.md'
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Report to (re)post, e.g. reports/social/2026-12-14.md (blank = newest)'
+        required: false
+        type: string
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Post report to Slack
+        env:
+          SLACK_WEBHOOK_SOCIAL: ${{ secrets.SLACK_WEBHOOK_SOCIAL }}
+          INPUT_FILE: ${{ inputs.file }}
+        run: |
+          f="$INPUT_FILE"
+          if [ -z "$f" ]; then
+            f=$(git diff --name-only HEAD~1 HEAD -- 'reports/social/*.md' | sort | tail -1)
+          fi
+          if [ -z "$f" ]; then
+            f=$(ls -1 reports/social/*.md | sort | tail -1)
+          fi
+          echo "Posting $f"
+          jq -n --rawfile t "$f" '{text: $t}' > payload.json
+          curl -sf -X POST -H 'Content-Type: application/json' --data @payload.json "$SLACK_WEBHOOK_SOCIAL"
