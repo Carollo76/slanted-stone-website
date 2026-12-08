@@ -58,7 +58,7 @@ A few local farms run spring-on-the-farm weekends — maple tours at the tail of
 
 ## Racing
 
-**Pocono Raceway** is 11 minutes from the door. The big NASCAR weekends land in summer, but the track runs smaller events, go-kart racing and track tours through spring. Worth checking their calendar if you're here anyway.
+**Pocono Raceway** is 17 minutes from the door. The big NASCAR weekends land in summer, but the track runs smaller events, go-kart racing and track tours through spring. Worth checking their calendar if you're here anyway.
 
 Fair warning for race weekends whenever they fall: book dinner well ahead. Restaurants across the region fill up.
 

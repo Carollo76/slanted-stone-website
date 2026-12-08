@@ -40,7 +40,7 @@ Being good indoors doesn't mean you're stuck indoors. The location in Pocono Pin
 **Kalahari Waterpark** is 14 minutes away — the indoor water park keeps kids thoroughly occupied regardless of weather. If the group wants something lower-key, **Bradys Lake** is just 12 minutes out for a walk or a quiet afternoon.
 
 ### For the Group That Wants to Mix It Up
-**Tobyhanna State Park** (15 min) offers hiking and scenery that doesn't require any special gear. **Pocono Raceway** (11 min) occasionally hosts events worth checking before your trip. **Mount Airy Casino** (19 min) is a solid evening option for adult members of the group. And if someone's up for a longer drive, **Delaware Water Gap** is 30 minutes and genuinely worth an afternoon.
+**Tobyhanna State Park** (15 min) offers hiking and scenery that doesn't require any special gear. **Pocono Raceway** (17 min) occasionally hosts events worth checking before your trip. **Mount Airy Casino** (19 min) is a solid evening option for adult members of the group. And if someone's up for a longer drive, **Delaware Water Gap** is 30 minutes and genuinely worth an afternoon.
 
 The pattern that works best is usually: one or two half-days out, with mornings and evenings anchored at the cabin. That's when having a **Poconos cabin with a game room** really justifies itself — you're not scrambling for things to do every hour; the cabin itself is part of the itinerary.
 

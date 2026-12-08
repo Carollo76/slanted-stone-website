@@ -21,6 +21,10 @@
     "run_worker_first": [
       "/",
       "/blog/*",
+      "/about/*",
+      "/amenities/*",
+      "/chalet-rental-near-kalahari-resort/*",
+      "/where-to-stay-near-pocono-raceway/*",
       "/privacy/*",
       "/llms.txt",
       "/robots.txt",

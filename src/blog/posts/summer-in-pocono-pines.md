@@ -29,7 +29,7 @@ Early mornings are the move. By midday in July the lower trails get warm and bus
 
 ## Racing
 
-**Pocono Raceway** is 11 minutes from the chalet, and the NASCAR Cup Series weekend is the biggest event on the local calendar. The atmosphere around the Tricky Triangle during race week is worth experiencing even if you don't follow racing.
+**Pocono Raceway** is 17 minutes from the chalet, and the NASCAR Cup Series weekend is the biggest event on the local calendar. The atmosphere around the Tricky Triangle during race week is worth experiencing even if you don't follow racing.
 
 If you're here that weekend: book restaurants early, and expect traffic on the approach roads.
 

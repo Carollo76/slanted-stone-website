@@ -8,7 +8,7 @@ tags: blog
 
 If you're searching for **cabins near Kalahari Waterpark**, you've probably already figured out that a hotel room for a family of six or eight gets expensive fast — and honestly, not that fun. Kalahari Resorts in the Pocono Mountains is one of the best reasons to plan a trip to this part of Pennsylvania, and [Slanted Stone Chalet](/) sits just 14 minutes away in Pocono Pines, giving your group a proper home base without the resort price tag.
 
-Here's what I want you to know before you book anything.
+Here's what I want you to know before you book anything. If you just want the house details and booking, go to our [chalet rental near Kalahari Resort](/chalet-rental-near-kalahari-resort/) page.
 
 ## Why Kalahari + a Private Cabin Is the Best Combo
 
@@ -37,7 +37,7 @@ The cabin's location in Pocono Pines is one of its quiet advantages. You're not 
 - **Kalahari Waterpark** — 14 minutes
 - **Tobyhanna State Park** — 15 minutes (hiking, fishing, a beautiful lake)
 - **Bradys Lake** — 12 minutes (kayaking, paddleboarding, quieter water time)
-- **Pocono Raceway** — 11 minutes (worth a visit if anyone in your group loves motorsports)
+- **Pocono Raceway** — 17 minutes (worth a visit if anyone in your group loves motorsports)
 - **Camelback Mountain** — 20 minutes (skiing and snowboarding in winter, a waterpark and adventure park in summer)
 - **Delaware Water Gap** — 30 minutes (great hiking and scenery)
 

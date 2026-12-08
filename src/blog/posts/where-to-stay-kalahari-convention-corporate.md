@@ -40,7 +40,7 @@ Other useful distances if the schedule has gaps:
 - **Mount Airy Casino**, 19 minutes — the obvious place for a group dinner or a late one
 - **Camelback Mountain**, 20 minutes — skiing in winter, mountain coaster and waterpark in summer
 - **Tobyhanna State Park**, 15 minutes — worth an hour if anyone wants air between sessions
-- **Pocono Raceway**, 11 minutes
+- **Pocono Raceway**, 17 minutes
 
 ## Midweek is the easy time to book
 

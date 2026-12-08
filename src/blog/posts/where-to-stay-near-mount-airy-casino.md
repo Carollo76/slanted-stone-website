@@ -53,7 +53,7 @@ Most people booking around a Mount Airy show are not spending three days at a ca
 - **Tobyhanna State Park**, 15 minutes — 5,440 acres, lake trails, fishing, kayaking
 - **Kalahari Waterpark**, 14 minutes — indoor, 84°F, open year-round regardless of weather
 - **Camelback Mountain**, 20 minutes — skiing and snow tubing in winter, mountain coaster and waterpark in summer
-- **Pocono Raceway**, 11 minutes — NASCAR weekends in summer, track events through the season
+- **Pocono Raceway**, 17 minutes — NASCAR weekends in summer, track events through the season
 - **Bradys Lake**, 12 minutes — quiet, good for a morning walk or a kayak
 
 That is the argument for staying slightly out rather than on the casino site: everything else worth doing is closer to us than to the casino.

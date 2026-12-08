@@ -19,7 +19,7 @@ code(){ curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "${2:-preflight}
 body(){ curl -s --max-time 20 -A "${2:-preflight}" "$1"; }
 
 echo "── Assets serve ──────────────────────────────────"
-for p in / /blog/ /privacy/ /robots.txt /sitemap.xml /llms.txt /feed.xml; do
+for p in / /about/ /amenities/ /chalet-rental-near-kalahari-resort/ /where-to-stay-near-pocono-raceway/ /blog/ /privacy/ /robots.txt /sitemap.xml /llms.txt /feed.xml; do
   c=$(code "$BASE$p")
   [ "$c" = "200" ] && ok "$p → 200" || no "$p → $c (expected 200)"
 done
