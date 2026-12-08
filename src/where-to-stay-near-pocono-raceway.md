@@ -80,7 +80,7 @@ If there are two of you and you only need a bed for one night, a hotel room is s
 
 Pocono Raceway runs events through the season, not just the NASCAR Cup Series weekend in summer. Whatever brings you to the track, the same house works. Check the raceway's own calendar for dates.
 
-If you are making a longer trip of it, the chalet is also [{{ property.driveTimes | where: "place", "Kalahari Waterpark" | map: "minutes" | first }} minutes from Kalahari Resort](/chalet-rental-near-kalahari-resort/), and {{ property.driveTimes | where: "place", "Mount Airy Casino" | map: "minutes" | first }} minutes from [Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/). Our [race weekend guide](/blog/posts/cabins-near-pocono-raceway/) and [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) have more ideas.
+If you are making a longer trip of it, the chalet is also [{{ property.driveTimes | where: "place", "Kalahari Waterpark" | map: "minutes" | first }} minutes from Kalahari Resort](/chalet-rental-near-kalahari-resort/), and {{ property.driveTimes | where: "place", "Mount Airy Casino" | map: "minutes" | first }} minutes from [Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/). Our guide to [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) has more ideas.
 
 We are an independent vacation rental and are not affiliated with Pocono Raceway.
 

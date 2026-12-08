@@ -78,7 +78,7 @@ The chalet also suits people who are at Kalahari for work or an event rather tha
 
 - **Conventions and offsites.** One house, one invoice, and a kitchen table you can work at. See our guide to [staying near Kalahari for a convention or team offsite](/blog/posts/where-to-stay-kalahari-convention-corporate/).
 - **Dance and cheer competitions.** Resort rooms get scarce on competition weekends. We wrote a guide for [competition families](/blog/posts/where-to-stay-kalahari-dance-cheer-competition/).
-- **Family waterpark trips.** Our [Kalahari trip guide](/blog/posts/cabins-near-kalahari-waterpark/) covers how to plan the day itself.
+- **Family waterpark trips.** Go on a weekday if you can, when the park is quieter, and plan to leave by mid-afternoon so there is daylight left for the sauna, the hot tub and dinner at the house.
 
 Making a longer trip of it? The chalet is also {{ property.driveTimes | where: "place", "Pocono Raceway" | map: "minutes" | first }} minutes from [Pocono Raceway](/where-to-stay-near-pocono-raceway/) and {{ property.driveTimes | where: "place", "Mount Airy Casino" | map: "minutes" | first }} minutes from [Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/). Our guide to [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) covers the rest.
 

@@ -67,6 +67,8 @@ done <<'RETIRED'
 /blog/posts/april-2026-pocono-pines-guide/ /blog/posts/spring-in-pocono-pines/
 /blog/posts/may-2026-pocono-pines-guide/ /blog/posts/spring-in-pocono-pines/
 /blog/posts/june-2026-pocono-pines-guide/ /blog/posts/summer-in-pocono-pines/
+/blog/posts/cabins-near-kalahari-waterpark/ /chalet-rental-near-kalahari-resort/
+/blog/posts/cabins-near-pocono-raceway/ /where-to-stay-near-pocono-raceway/
 RETIRED
 
 echo
