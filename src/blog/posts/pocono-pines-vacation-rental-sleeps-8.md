@@ -71,7 +71,7 @@ The cabin's location in Pocono Pines puts you within easy reach of most of what 
 - **Mount Airy Casino** — 19 minutes, if someone in your group wants a night out
 - **Camelback Mountain** — 20 minutes, skiing and snowboarding in winter, adventure park in summer
 - **Jack Frost / Big Boulder** — 20 minutes, another solid ski option for larger groups where everyone has different ability levels
-- **Pocono Raceway** — 11 minutes, worth knowing about for any racing fans in the group
+- **Pocono Raceway** — 17 minutes, worth knowing about for any racing fans in the group
 - **Delaware Water Gap** — 30 minutes, a beautiful drive and one of the better hiking destinations in the region
 
 ---

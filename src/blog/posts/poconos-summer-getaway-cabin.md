@@ -54,7 +54,7 @@ If you want to venture a bit further, a few options are worth knowing about:
 
 - **Delaware Water Gap** is 30 minutes away and offers swimming holes, scenic overlooks, and some of the best waterfall hikes in the region. Dingmans Falls is a must if anyone in your group hasn't seen it.
 - **Camelback Mountain** (20 minutes) has a mountain coaster and adventure park running all summer — great for a half-day trip.
-- **Pocono Raceway** is just 11 minutes away if there's an event weekend that lines up with your trip. Even if you're not a racing fan, watching a race in person is a different experience than you'd expect.
+- **Pocono Raceway** is 17 minutes away if there's an event weekend that lines up with your trip. Even if you're not a racing fan, watching a race in person is a different experience than you'd expect.
 
 ---
 

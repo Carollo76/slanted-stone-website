@@ -37,7 +37,7 @@ Verified drive times, measured rather than estimated:
 
 | Where | Drive |
 |---|---|
-| Pocono Raceway | 11 min |
+| Pocono Raceway | 17 min |
 | Bradys Lake | 12 min |
 | Kalahari Waterpark | 14 min |
 | Tobyhanna State Park | 15 min |

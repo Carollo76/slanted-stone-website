@@ -60,7 +60,8 @@ function identifyReferrer(referer) {
   return AI_REFERRERS[host] || null;
 }
 
-// Retired dated roundups → their evergreen replacements. These must live here
+// Retired posts → their replacements: dated roundups → evergreen guides, and
+// the Kalahari and Raceway posts → the landing pages that target the same searches. These must live here
 // rather than in a _redirects file: /blog/* is in run_worker_first, so the worker
 // serves those paths via env.ASSETS.fetch(), and Cloudflare does not apply
 // _redirects to requests the worker handles. A _redirects entry would be ignored
@@ -70,6 +71,8 @@ const RETIRED = {
   "/blog/posts/april-2026-pocono-pines-guide/": "/blog/posts/spring-in-pocono-pines/",
   "/blog/posts/may-2026-pocono-pines-guide/": "/blog/posts/spring-in-pocono-pines/",
   "/blog/posts/june-2026-pocono-pines-guide/": "/blog/posts/summer-in-pocono-pines/",
+  "/blog/posts/cabins-near-kalahari-waterpark/": "/chalet-rental-near-kalahari-resort/",
+  "/blog/posts/cabins-near-pocono-raceway/": "/where-to-stay-near-pocono-raceway/",
 };
 
 export default {

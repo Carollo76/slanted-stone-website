@@ -6,6 +6,7 @@
   "bunkRoom": true,
   "bathrooms": 3.5,
   "sleeps": 8,
+  "minimumRenterAge": 25,
   "squareFeet": 2900,
   "city": "Pocono Pines",
   "state": "PA",
@@ -22,7 +23,9 @@
   "driveTimes": [
     {
       "place": "Pocono Raceway",
-      "minutes": 11
+      "minutes": 17,
+      "miles": 8.2,
+      "verified": "Google Maps, 8 Dec 2026"
     },
     {
       "place": "Bradys Lake",
@@ -30,7 +33,9 @@
     },
     {
       "place": "Kalahari Waterpark",
-      "minutes": 14
+      "minutes": 13,
+      "miles": 6.1,
+      "verified": "Google Maps, 8 Dec 2026"
     },
     {
       "place": "Tobyhanna State Park",

@@ -1,0 +1,195 @@
+{%- comment -%}
+  The schema.org description of the chalet, shared by the homepage and
+  /amenities/ so the two can never disagree. Facts come from
+  src/_data/property.json.
+
+  Two objects, on purpose:
+    1. LodgingBusiness (#chalet): the business, seasonal rates, reserve action.
+    2. VacationRental (#vacation-rental): the shape Google's vacation rental
+       validator wants. It rejects the rates (makesOffer) and the ReserveAction
+       when they sit on the same object, so they stay on the LodgingBusiness.
+       amenityFeature names here are Google's fixed tokens; only list ones the
+       house really has.
+  Both passed Google's Rich Results Test on 8 Dec 2026. Never add
+  aggregateRating to either (preflight fails the deploy if it appears).
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "@id": "https://slantedstone.com/#chalet",
+  "identifier": "slanted-stone-chalet-pocono-pines",
+  "name": "Slanted Stone Chalet",
+  "description": "Brand new luxury cabin in Pocono Pines, PA with a Finnish barrel sauna, hot tub, game loft and firepit. Three bedrooms plus a bunk room, three and a half baths, sleeps 8. Book your Poconos cabin rental direct and save.",
+  "url": "https://slantedstone.com",
+  "telephone": "+1-570-580-0942",
+  "email": "hello@slantedstone.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "207 Gross Drive East",
+    "addressLocality": "Pocono Pines",
+    "addressRegion": "PA",
+    "postalCode": "18350",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 41.1179657,
+    "longitude": -75.4607471
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=41.1179657,-75.4607471",
+  "containedInPlace": {
+    "@type": "Place",
+    "name": "Pocono Pines, Pennsylvania"
+  },
+  "priceRange": "{% if rates %}${{ rates.lowestNightly }}-${{ rates.highestNightly }}{% else %}$275-$1500{% endif %}",
+  "currenciesAccepted": "USD",
+  "petsAllowed": {{ property.petsAllowed }},
+  "checkinTime": "16:00",
+  "checkoutTime": "10:00",
+  "numberOfRooms": {{ property.bedrooms }},
+  "image": [
+    "https://slantedstone.com/images/Hero%20front%20house.jpg",
+    "https://slantedstone.com/images/Hero%20Inside%20sauna.jpg",
+    "https://slantedstone.com/images/Hero%20firepit%20skilift%20chair.jpg",
+    "https://slantedstone.com/images/hero%20great%20room.jpg",
+    "https://slantedstone.com/images/great%20room%20fireplace.jpg",
+    "https://slantedstone.com/images/back%20of%20house.jpg",
+    "https://slantedstone.com/images/wooded%20kids%20room.jpg",
+    "https://slantedstone.com/images/smores%20kit.jpg",
+    "https://slantedstone.com/images/RBP59013.jpg",
+    "https://slantedstone.com/images/RBP58971.jpg"
+  ],
+  "amenityFeature": [
+      {"@type": "LocationFeatureSpecification", "name": "Hot Tub", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Barrel Sauna", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Game Room with Shuffleboard", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Firepit", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Gourmet Kitchen", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Ski Lift Swing", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Smart Home", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Forest Views", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Free Parking", "value": true}
+  ],
+  "containsPlace": {
+    "@type": "Accommodation",
+    "name": "Slanted Stone Chalet",
+    "additionalType": "https://schema.org/House",
+    "numberOfBedrooms": {{ property.bedrooms }},
+    "numberOfBathroomsTotal": {{ property.bathrooms }},
+    "numberOfRooms": {{ property.bedrooms }},
+    "floorSize": {
+      "@type": "QuantitativeValue",
+      "value": {{ property.squareFeet }},
+      "unitCode": "FTK"
+    },
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "maxValue": {{ property.sleeps }},
+      "unitText": "guests"
+    },
+    "amenityFeature": [
+      {"@type": "LocationFeatureSpecification", "name": "Hot Tub", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Barrel Sauna", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Game Room with Shuffleboard", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Firepit", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Gourmet Kitchen", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Ski Lift Swing", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Smart Home", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Forest Views", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Free Parking", "value": true}
+    ]
+  },
+{% if rates %}
+  "makesOffer": [
+    {%- for season in rates.seasons %}
+    {
+      "@type": "Offer",
+      "name": "{{ season.label }} nightly rate",
+      "description": "{{ season.months }}. Minimum stay {{ season.minStayLabel | default: season.minStay }} nights. Rates before fees and taxes.",
+      "availability": "https://schema.org/InStock",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "USD",
+        "minPrice": {{ season.from }},
+        "maxPrice": {{ season.to }},
+        "unitCode": "DAY",
+        "valueAddedTaxIncluded": false
+      },
+      "itemOffered": {"@type": "Accommodation", "name": "Slanted Stone Chalet"}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+{% endif %}  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://slantedstone.bookeddirectly.host/property/c72709?utm_content=schema_reserve_action",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {"@type": "LodgingReservation", "name": "Book Slanted Stone Chalet direct"}
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VacationRental",
+  "@id": "https://slantedstone.com/#vacation-rental",
+  "additionalType": "Chalet",
+  "identifier": "slanted-stone-chalet-pocono-pines",
+  "name": "Slanted Stone Chalet",
+  "description": "Luxury Poconos chalet rental in Pocono Pines, PA. {{ property.bedrooms }} bedrooms plus a bunk room, {{ property.bathrooms }} baths, sleeps {{ property.sleeps }}, with a private hot tub, Finnish barrel sauna, game room and firepit.",
+  "url": "https://slantedstone.com/",
+  "telephone": "+1-570-580-0942",
+  "sameAs": "https://slantedstone.com/#chalet",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "207 Gross Drive East",
+    "addressLocality": "Pocono Pines",
+    "addressRegion": "PA",
+    "postalCode": "18350",
+    "addressCountry": "US"
+  },
+  "latitude": 41.1179657,
+  "longitude": -75.4607471,
+  "checkinTime": "16:00:00-05:00",
+  "checkoutTime": "10:00:00-05:00",
+  "image": [
+    "https://slantedstone.com/images/Hero%20front%20house.jpg",
+    "https://slantedstone.com/images/Hero%20Inside%20sauna.jpg",
+    "https://slantedstone.com/images/Hero%20firepit%20skilift%20chair.jpg",
+    "https://slantedstone.com/images/hero%20great%20room.jpg",
+    "https://slantedstone.com/images/great%20room%20fireplace.jpg",
+    "https://slantedstone.com/images/back%20of%20house.jpg",
+    "https://slantedstone.com/images/wooded%20kids%20room.jpg",
+    "https://slantedstone.com/images/smores%20kit.jpg",
+    "https://slantedstone.com/images/RBP59013.jpg",
+    "https://slantedstone.com/images/RBP58971.jpg"
+  ],
+  "containsPlace": {
+    "@type": "Accommodation",
+    "additionalType": "EntirePlace",
+    "numberOfBedrooms": {{ property.bedrooms }},
+    "numberOfBathroomsTotal": {{ property.bathrooms }},
+    "numberOfRooms": {{ property.bedrooms }},
+    "floorSize": {"@type": "QuantitativeValue", "value": {{ property.squareFeet }}, "unitCode": "FTK"},
+    "occupancy": {"@type": "QuantitativeValue", "value": {{ property.sleeps }}},
+    "amenityFeature": [
+      {"@type": "LocationFeatureSpecification", "name": "hotTub", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "fireplace", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "kitchen", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "wifi", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "tv", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "selfCheckinCheckout", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "petsAllowed", "value": {{ property.petsAllowed }}}
+    ]
+  }
+}
+</script>
