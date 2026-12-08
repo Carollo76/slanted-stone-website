@@ -64,7 +64,7 @@ Kalahari is a very good waterpark. The question is only where you sleep. For two
 
 **Kids go to bed, adults stay up.** The bunk room has a door. After bedtime the adults still have the great room, the fireplace and the hot tub, which a single hotel room cannot offer.
 
-**Quiet.** The chalet sits in the woods in the Lake Naomi and Timber Trails area of Pocono Pines. No hallway noise, no elevators, no 6 a.m. doors slamming.
+**Quiet.** The chalet sits in the woods in Pocono Pines. No hallway noise, no elevators, no 6 a.m. doors slamming.
 
 ### When the resort is the better choice
 
@@ -80,15 +80,18 @@ The chalet also suits people who are at Kalahari for work or an event rather tha
 - **Dance and cheer competitions.** Resort rooms get scarce on competition weekends. We wrote a guide for [competition families](/blog/posts/where-to-stay-kalahari-dance-cheer-competition/).
 - **Family waterpark trips.** Our [Kalahari trip guide](/blog/posts/cabins-near-kalahari-waterpark/) covers how to plan the day itself.
 
+Making a longer trip of it? The chalet is also {{ property.driveTimes | where: "place", "Pocono Raceway" | map: "minutes" | first }} minutes from [Pocono Raceway](/where-to-stay-near-pocono-raceway/) and {{ property.driveTimes | where: "place", "Mount Airy Casino" | map: "minutes" | first }} minutes from [Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/). Our guide to [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) covers the rest.
+
 We are an independent vacation rental and are not affiliated with Kalahari Resorts.
 
 ## Good to know before you book
 
 - **Check-in** is from 4:00 PM and **check-out** is by 10:00 AM.
-- **Maximum occupancy is {{ property.sleeps }} guests.**
+- **Maximum occupancy is {{ property.sleeps }} guests**, and the person booking must be at least {{ property.minimumRenterAge }} years old.
 - **No pets.**
+- **In winter we book midweek stays.** That suits Kalahari well: the waterpark is quieter on weekdays.
 - Minimum stay is usually two nights and can be longer in summer and on holiday weekends.
-- The chalet is open all year. Kalahari's waterpark is indoors, so this trip works as well in February as it does in July.
+- Kalahari's waterpark is indoors, so a midweek trip in February works as well as a summer one.
 
 ## Book direct
 

@@ -28,21 +28,21 @@ If your group is up for a longer excursion, the Delaware Water Gap National Recr
 
 ## Thrills and Entertainment
 
-### Pocono Raceway (11 Minutes Away)
+### Pocono Raceway (17 Minutes Away)
 
-Even if motorsports aren't your thing, Pocono Raceway occasionally hosts concerts, festivals, and driving experiences throughout the year — it's not just race weekends. But if you happen to be visiting during a NASCAR Cup Series weekend, the atmosphere is electric and well worth experiencing. Check their event calendar before your trip; it changes every season.
+Even if motorsports aren't your thing, Pocono Raceway occasionally hosts concerts, festivals, and driving experiences throughout the year — it's not just race weekends. But if you happen to be visiting during a NASCAR Cup Series weekend, the atmosphere is electric and well worth experiencing. Check their event calendar before your trip; it changes every season. Coming for a race? See [where to stay near Pocono Raceway](/where-to-stay-near-pocono-raceway/).
 
 ### Camelback Mountain (20 Minutes Away)
 
 In winter, Camelback is the anchor attraction for most ski trips to this part of the Poconos — 34 trails, 10 lifts, and solid snowmaking infrastructure mean conditions are usually reliable from December through March. Come summer, Camelback transforms into an adventure park with a mountain coaster, zip lines, and a ropes course. It's a legitimate full-day destination in both seasons.
 
-### Kalahari Waterpark (14 Minutes Away)
+### Kalahari Waterpark (13 Minutes Away)
 
-This is the largest indoor waterpark in the United States, and it's genuinely impressive. For families with younger kids or for groups who want a guaranteed good time regardless of weather, Kalahari delivers. Plan for a full day. Expect crowds on weekends and school holidays — weekday visits are noticeably more relaxed. They have decent dining on-site, but the resort food is pricey, so eat a big breakfast before you go.
+This is the largest indoor waterpark in the United States, and it's genuinely impressive. For families with younger kids or for groups who want a guaranteed good time regardless of weather, Kalahari delivers. Plan for a full day. Expect crowds on weekends and school holidays — weekday visits are noticeably more relaxed. They have decent dining on-site, but the resort food is pricey, so eat a big breakfast before you go. More on our [chalet rental near Kalahari Resort](/chalet-rental-near-kalahari-resort/) page.
 
 ### Mount Airy Casino (20 Minutes Away)
 
-A solid option for an evening out — table games, slots, a spa, and several restaurants including a steakhouse and a buffet. The casino floor is lively on Friday and Saturday nights without being overwhelming. It's a good pick if your group wants a low-key night away from the cabin.
+A solid option for an evening out — table games, slots, a spa, and several restaurants including a steakhouse and a buffet. The casino floor is lively on Friday and Saturday nights without being overwhelming. It's a good pick if your group wants a low-key night away from the cabin. We have a separate guide on [where to stay near Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/).
 
 ---
 
@@ -50,7 +50,7 @@ A solid option for an evening out — table games, slots, a spa, and several res
 
 This region doesn't shut down when it rains or snows — it just shifts indoors. A few reliable options: the Sherman Theater in Stroudsburg (about 35 minutes) books nationally touring acts and is a genuinely great small venue. The Pocono Mountains area also has several breweries and cideries worth a stop. Shawnee Craft Brewery in Shawnee-on-Delaware is a local favorite with solid drafts and a relaxed taproom.
 
-And honestly? Some of the best "things to do near Pocono Pines" are right at the cabin itself. The Finnish barrel sauna is the real deal — not a steam room, not an infrared box, but a traditional dry sauna that takes about 45 minutes to heat up and is worth every minute of the wait. After a day on the slopes or the trail, rotating between the sauna and the outdoor hot tub with a drink in hand and nothing but trees in every direction is hard to beat. The game loft with shuffleboard, the stone firepit with the s'mores setup, the ski lift chair swing out back — guests consistently tell us they didn't expect to spend as much time at the cabin as they did. That's a good problem to have.
+And honestly? Some of the best "things to do near Pocono Pines" are right at the cabin itself. The Finnish barrel sauna is the real deal — not a steam room, not an infrared box, but a traditional dry sauna that takes about 45 minutes to heat up and is worth every minute of the wait. After a day on the slopes or the trail, rotating between the sauna and the outdoor hot tub with a drink in hand and nothing but trees in every direction is hard to beat. The game loft with shuffleboard, the stone firepit with the s'mores setup, the ski lift chair swing out back — guests consistently tell us they didn't expect to spend as much time at the cabin as they did. That's a good problem to have. The [amenities page](/amenities/) has the full list.
 
 ---
 
@@ -58,4 +58,4 @@ And honestly? Some of the best "things to do near Pocono Pines" are right at the
 
 Whether you're coming for the slopes in January or the waterways in July, the Pocono Pines area rewards visitors who do a little planning. Mix one or two big outings with some slower mornings, and you'll leave feeling like you actually got away.
 
-If you'd like to make Slanted Stone Chalet your home base for all of it — 2,900 square feet, three bedrooms plus a bunk room, sleeping eight, with every amenity you'd want after a full day out — we'd love to have you. Use code **INSIDER10** at checkout for 10% off your stay and [book your stay](/) directly through our site.
+If you'd like to make Slanted Stone Chalet your home base for all of it — 2,900 square feet, three bedrooms plus a bunk room, sleeping eight, with every amenity you'd want after a full day out — we'd love to have you. Use code **INSIDER10** at checkout for 10% off your stay and [book your stay](https://slantedstone.bookeddirectly.host/property/c72709?utm_content=blog_things_to_do) directly through our site.

@@ -80,15 +80,16 @@ If there are two of you and you only need a bed for one night, a hotel room is s
 
 Pocono Raceway runs events through the season, not just the NASCAR Cup Series weekend in summer. Whatever brings you to the track, the same house works. Check the raceway's own calendar for dates.
 
-If you are making a longer trip of it, the chalet is also [{{ property.driveTimes | where: "place", "Kalahari Waterpark" | map: "minutes" | first }} minutes from Kalahari Resort](/chalet-rental-near-kalahari-resort/), and close to lakes, state parks and ski hills. Our [race weekend guide](/blog/posts/cabins-near-pocono-raceway/) and [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) have more ideas.
+If you are making a longer trip of it, the chalet is also [{{ property.driveTimes | where: "place", "Kalahari Waterpark" | map: "minutes" | first }} minutes from Kalahari Resort](/chalet-rental-near-kalahari-resort/), and {{ property.driveTimes | where: "place", "Mount Airy Casino" | map: "minutes" | first }} minutes from [Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/). Our [race weekend guide](/blog/posts/cabins-near-pocono-raceway/) and [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) have more ideas.
 
 We are an independent vacation rental and are not affiliated with Pocono Raceway.
 
 ## Good to know before you book
 
 - **Check-in** is from 4:00 PM and **check-out** is by 10:00 AM.
-- **Maximum occupancy is {{ property.sleeps }} guests.**
+- **Maximum occupancy is {{ property.sleeps }} guests**, and the person booking must be at least {{ property.minimumRenterAge }} years old.
 - **No pets.**
+- **In winter we book midweek stays.** The NASCAR weekend is in summer, so it is not affected.
 - Minimum stay is usually two nights and can be longer on peak summer weekends.
 - There is one house, so each date can only be booked once. If your tickets are bought, check your dates early.
 

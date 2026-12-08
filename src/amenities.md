@@ -10,6 +10,7 @@ lede: "A private hot tub, a Finnish barrel sauna and a game room, plus everythin
 heroImage: "Hero Inside sauna.jpg"
 heroAlt: "Inside the Finnish barrel sauna at Slanted Stone Chalet, looking out at the forest"
 utm: "amenities"
+chaletSchema: true
 ---
 
 Slanted Stone Chalet is a {{ property.squareFeet }} square foot Poconos chalet rental in Pocono Pines, Pennsylvania. It sleeps {{ property.sleeps }} in {{ property.bedrooms }} bedrooms plus a bunk room, with {{ property.bathrooms }} bathrooms. Every amenity on this page is private to your group for the length of your stay. Nothing is shared with other guests.
@@ -18,7 +19,7 @@ Slanted Stone Chalet is a {{ property.squareFeet }} square foot Poconos chalet r
 
 <img src="/images/back%20of%20house.jpg" alt="Back of the chalet showing the private hot tub, barrel sauna and firepit" loading="lazy">
 
-The hot tub is outdoors behind the house, surrounded by forest. It is available in every season, and it is at its best on a cold night with snow on the ground. After skiing at Camelback or Jack Frost, a day at Kalahari, or a race at Pocono Raceway, this is where most groups end up.
+The hot tub is outdoors behind the house, surrounded by forest. It is available in every season, and it is at its best on a cold night with snow on the ground. It is a good place to end a day of skiing at Camelback or Jack Frost, a day at Kalahari, or a race at Pocono Raceway.
 
 ## Finnish barrel sauna
 
@@ -40,9 +41,9 @@ The kitchen is a full chef's kitchen with premium appliances, granite countertop
 
 ## Bedrooms and bathrooms
 
-- **{{ property.bedrooms }} bedrooms**, plus a separate woodland-themed bunk room for the kids
+- **{{ property.bedrooms }} bedrooms**, plus a separate bunk room for the kids
 - **{{ property.bathrooms }} bathrooms**
-- **Sleeps up to {{ property.sleeps }} guests**
+- **Sleeps up to {{ property.sleeps }} guests.** That is the maximum, and the person booking must be at least {{ property.minimumRenterAge }}.
 - {{ property.squareFeet }} square feet across the house
 
 ## Great room and views
@@ -75,4 +76,6 @@ The great room has a stone fireplace, an antler chandelier and floor-to-ceiling 
 
 ## Where it is
 
-The chalet is in the Lake Naomi and Timber Trails area of Pocono Pines. It is {{ property.driveTimes | where: "place", "Kalahari Waterpark" | map: "minutes" | first }} minutes from [Kalahari Resort](/chalet-rental-near-kalahari-resort/), {{ property.driveTimes | where: "place", "Pocono Raceway" | map: "minutes" | first }} minutes from [Pocono Raceway](/where-to-stay-near-pocono-raceway/), and about 20 minutes from Camelback Mountain and Jack Frost / Big Boulder. Read more [about the chalet](/about/).
+The chalet is in Pocono Pines, in the Pocono Mountains. It is {{ property.driveTimes | where: "place", "Kalahari Waterpark" | map: "minutes" | first }} minutes from [Kalahari Resort](/chalet-rental-near-kalahari-resort/), {{ property.driveTimes | where: "place", "Pocono Raceway" | map: "minutes" | first }} minutes from [Pocono Raceway](/where-to-stay-near-pocono-raceway/), and about 20 minutes from Camelback Mountain and Jack Frost / Big Boulder. Read more [about the chalet](/about/), or see [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) and our guide to [staying near Mount Airy Casino](/blog/posts/where-to-stay-near-mount-airy-casino/).
+
+Ready to pick dates? [Check availability on the booking page](https://slantedstone.bookeddirectly.host/property/c72709?utm_content=amenities_text).

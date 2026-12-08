@@ -12,7 +12,7 @@ heroAlt: "Great room at Slanted Stone Chalet with antler chandelier and forest v
 utm: "about"
 ---
 
-Slanted Stone Chalet is a brand new luxury chalet rental in Pocono Pines, Pennsylvania, in the Lake Naomi and Timber Trails area of the Pocono Mountains. It is a whole house, rented to one group at a time.
+Slanted Stone Chalet is a brand new luxury chalet rental in Pocono Pines, Pennsylvania, in the Pocono Mountains. It is a whole house, rented to one group at a time.
 
 ## The house
 
@@ -20,7 +20,8 @@ Slanted Stone Chalet is a brand new luxury chalet rental in Pocono Pines, Pennsy
 
 | | |
 |---|---|
-| Sleeps | {{ property.sleeps }} guests |
+| Sleeps | {{ property.sleeps }} guests maximum |
+| Minimum renter age | {{ property.minimumRenterAge }} |
 | Bedrooms | {{ property.bedrooms }}, plus a separate bunk room for the kids |
 | Bathrooms | {{ property.bathrooms }} |
 | Size | {{ property.squareFeet }} square feet |
@@ -30,9 +31,9 @@ Slanted Stone Chalet is a brand new luxury chalet rental in Pocono Pines, Pennsy
 
 </div>
 
-The chalet is spread across {{ property.squareFeet }} square feet. There are {{ property.bedrooms }} spacious bedrooms, a woodland-themed bunk room for the kids, and {{ property.bathrooms }} bathrooms. The great room has a stone fireplace, an antler chandelier and floor-to-ceiling windows onto the forest. Upstairs, the A-frame loft is a game room.
+The chalet is spread across {{ property.squareFeet }} square feet. There are {{ property.bedrooms }} spacious bedrooms, a bunk room for the kids, and {{ property.bathrooms }} bathrooms. The great room has a stone fireplace, an antler chandelier and floor-to-ceiling windows onto the forest. Upstairs, the A-frame loft is a game room.
 
-Every detail was chosen to blend modern comfort with the warmth of a mountain house. It was designed for family vacations, trips with friends, and quiet weekends away.
+Every detail was chosen to blend modern comfort with the warmth of a mountain house. It was designed for family vacations, trips with friends, and quiet getaways.
 
 ## What makes it different
 
@@ -64,7 +65,7 @@ If you are coming for one of these in particular, we have a page on staying [nea
 
 ## Open all year
 
-The chalet is a four-season house. Winter brings skiing and snow tubing at Camelback and Jack Frost / Big Boulder. Summer is for the lakes. Fall is foliage season. The hot tub, sauna and fireplace are there whatever the weather. The [blog](/blog/) has a guide for each season.
+The chalet is a four-season house. In winter we book midweek stays, when the slopes at Camelback and Jack Frost / Big Boulder are typically quieter. Summer is for the lakes. Fall is foliage season. The hot tub, sauna and fireplace are there whatever the weather. The [blog](/blog/) has a guide for each season.
 
 ## Who you are booking with
 

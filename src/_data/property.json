@@ -6,6 +6,7 @@
   "bunkRoom": true,
   "bathrooms": 3.5,
   "sleeps": 8,
+  "minimumRenterAge": 25,
   "squareFeet": 2900,
   "city": "Pocono Pines",
   "state": "PA",

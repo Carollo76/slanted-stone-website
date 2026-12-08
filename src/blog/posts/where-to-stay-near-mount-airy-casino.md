@@ -51,18 +51,18 @@ If the casino is one evening of a longer weekend — a show on Saturday, hiking 
 Most people booking around a Mount Airy show are not spending three days at a casino. The surrounding area fills the rest:
 
 - **Tobyhanna State Park**, 15 minutes — 5,440 acres, lake trails, fishing, kayaking
-- **Kalahari Waterpark**, 14 minutes — indoor, 84°F, open year-round regardless of weather
+- **[Kalahari Resort](/chalet-rental-near-kalahari-resort/)**, 13 minutes — indoor waterpark, 84°F, open year-round regardless of weather
 - **Camelback Mountain**, 20 minutes — skiing and snow tubing in winter, mountain coaster and waterpark in summer
-- **Pocono Raceway**, 17 minutes — NASCAR weekends in summer, track events through the season
+- **[Pocono Raceway](/where-to-stay-near-pocono-raceway/)**, 17 minutes — NASCAR weekends in summer, track events through the season
 - **Bradys Lake**, 12 minutes — quiet, good for a morning walk or a kayak
 
-That is the argument for staying slightly out rather than on the casino site: everything else worth doing is closer to us than to the casino.
+That is the argument for staying slightly out rather than on the casino site: everything else worth doing is closer to us than to the casino. Our guide to [things to do near Pocono Pines](/blog/posts/things-to-do-near-pocono-pines/) has more.
 
 ## Slanted Stone Chalet, 19 minutes from Mount Airy
 
 [Slanted Stone Chalet](/) is a 2,900 square foot cabin in Pocono Pines — three bedrooms plus a bunk room, three and a half baths, sleeping eight.
 
-The things that matter on a casino weekend specifically: a **Finnish barrel sauna** and a **hot tub** for the morning after, a **game loft with shuffleboard** for the hours nobody wants to be out, a **gourmet kitchen** so breakfast is not another restaurant bill, and a **stone firepit** for the evening you stay in.
+The things that matter on a casino weekend specifically: a **Finnish barrel sauna** and a **hot tub** for the morning after, a **game loft with shuffleboard** for the hours nobody wants to be out, a **gourmet kitchen** so breakfast is not another restaurant bill, and a **stone firepit** for the evening you stay in. See all the [amenities](/amenities/).
 
 Forest on every side, and no adjoining rooms.
 
@@ -72,4 +72,4 @@ If it is one night and the casino is the whole plan, stay at the casino.
 
 If it is a weekend, there are more than four of you, and you want to do more than gamble — a house nineteen minutes away will cost less per person, feed you better, and give you somewhere to actually be together.
 
-[Book your stay](/) direct and use code **INSIDER10** for 10% off.
+[Book your stay](https://slantedstone.bookeddirectly.host/property/c72709?utm_content=blog_mount_airy) direct and use code **INSIDER10** for 10% off.
