@@ -31,11 +31,17 @@ IG_REEL_METRICS = ["views", "reach", "likes", "comments", "saved", "shares",
                    "ig_reels_video_view_total_time"]
 IG_FEED_METRICS = ["views", "reach", "likes", "comments", "saved", "shares",
                    "total_interactions"]
-FB_POST_METRICS = ["post_impressions_unique", "post_clicks", "post_video_views",
+# post_impressions_unique was retired (returns an empty list, no error). Meta's
+# replacements: post_media_view = views, post_total_media_view_unique = unique
+# viewers (the closest thing to reach). Checked against v25.0 on 2026-12-09.
+FB_POST_METRICS = ["post_media_view", "post_total_media_view_unique", "post_clicks",
+                   "post_reactions_by_type_total", "post_video_views",
                    "post_video_avg_time_watched"]
-FB_REEL_METRICS = ["blue_reels_play_count", "post_impressions_unique",
-                   "post_video_avg_time_watched", "post_video_view_time",
-                   "post_video_social_actions"]
+# Reel reach/views come from the Reel's entry in FB_POST_METRICS; the
+# post_media_view metrics are not available on the video_insights edge.
+FB_REEL_METRICS = ["blue_reels_play_count", "fb_reels_total_plays",
+                   "fb_reels_replay_count", "post_video_avg_time_watched",
+                   "post_video_view_time", "post_video_likes_by_reaction_type"]
 
 errors = Counter()
 
@@ -82,6 +88,10 @@ def insight(obj_id, name, edge="insights", label=""):
         return None
     rows = data.get("data", [])
     if not rows:
+        # Retired metrics often come back as an empty list instead of an error.
+        # Video metrics on non-video FB posts (e.g. link shares) are empty by design.
+        if not (label == "fb_post" and name.startswith("post_video")):
+            errors[f"{label or edge}:{name}: empty result (metric may be retired)"] += 1
         return None
     row = rows[0]
     if "total_value" in row:
