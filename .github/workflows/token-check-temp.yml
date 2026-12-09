@@ -1,0 +1,22 @@
+name: Temp Meta token scope check
+
+# One-off, read-only: prints type, expiry and scopes of FB_PAGE_ACCESS_TOKEN.
+# Never prints the token. Added and removed by Apollo (OpenBot) on 2026-12-09.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: debug_token on FB_PAGE_ACCESS_TOKEN
+        env:
+          T: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: |
+          curl -s -G https://graph.facebook.com/v25.0/debug_token \
+            --data-urlencode "input_token=$T" --data-urlencode "access_token=$T" \
+          | jq '.data // . | {type, is_valid, profile_id, expires_at, data_access_expires_at, scopes, error}'
