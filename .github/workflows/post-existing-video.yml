@@ -43,7 +43,12 @@ jobs:
           # Sanity check it's actually a video file
           file /tmp/video.mp4 | grep -qiE 'mp4|mpeg|video' || { echo "Downloaded file is not a video"; exit 1; }
 
+      # The two post steps never fail the job themselves, so that one platform
+      # failing does not stop the other from posting or Slack from hearing about
+      # it. Each writes ok=true only on a confirmed post; the last step fails the
+      # run if either is missing.
       - name: Post video to Facebook
+        id: fb
         env:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -59,9 +64,11 @@ jobs:
             echo "$RESPONSE" | jq '.error'
           else
             echo "Posted video to Facebook: $(echo "$RESPONSE" | jq -r '.id')"
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Post video to Instagram as Reel
+        id: ig
         env:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
@@ -122,16 +129,35 @@ jobs:
               echo "$PUB_RESPONSE" | jq '.error'
             else
               echo "Posted to Instagram: $(echo "$PUB_RESPONSE" | jq -r '.id')"
+              echo "ok=true" >> "$GITHUB_OUTPUT"
             fi
           else
             echo "Warning: Instagram video processing did not finish in time"
           fi
 
       - name: Send to Slack
+        if: always()
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_SOCIAL }}
+          FB_OK: ${{ steps.fb.outputs.ok }}
+          IG_OK: ${{ steps.ig.outputs.ok }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          if [ "$FB_OK" = "true" ]; then FB_STATUS="posted"; else FB_STATUS="FAILED, not posted"; fi
+          if [ "$IG_OK" = "true" ]; then IG_STATUS="posted as Reel"; else IG_STATUS="FAILED, not posted"; fi
+          if [ "$FB_OK" = "true" ] && [ "$IG_OK" = "true" ]; then
+            HEADER="Video Posted"
+          elif [ "$FB_OK" = "true" ] || [ "$IG_OK" = "true" ]; then
+            HEADER="Video Only Partly Posted"
+          else
+            HEADER="Video Post FAILED"
+          fi
+
           jq -n \
+            --arg header "$HEADER" \
+            --arg fb_status "$FB_STATUS" \
+            --arg ig_status "$IG_STATUS" \
+            --arg run_url "$RUN_URL" \
             --arg video "${{ inputs.video_url }}" \
             --arg fb "${{ inputs.fb_caption }}" \
             --arg ig "${{ inputs.ig_caption }}" \
@@ -139,15 +165,26 @@ jobs:
             --arg label "${{ inputs.label }}" \
             '{
               "blocks": [
-                {"type": "header", "text": {"type": "plain_text", "text": "Video Posted"}},
-                {"type": "section", "text": {"type": "mrkdwn", "text": ("*Label:* " + $label + "\n*Video:* " + $video)}},
+                {"type": "header", "text": {"type": "plain_text", "text": $header}},
+                {"type": "section", "text": {"type": "mrkdwn", "text": ("*Label:* " + $label + "\n*Video:* " + $video + "\n<" + $run_url + "|Workflow run>")}},
                 {"type": "divider"},
-                {"type": "section", "text": {"type": "mrkdwn", "text": ("*Facebook (auto-posted):*\n" + $fb)}},
+                {"type": "section", "text": {"type": "mrkdwn", "text": ("*Facebook (" + $fb_status + "):*\n" + $fb)}},
                 {"type": "divider"},
-                {"type": "section", "text": {"type": "mrkdwn", "text": ("*Instagram (auto-posted as Reel):*\n" + $ig)}},
+                {"type": "section", "text": {"type": "mrkdwn", "text": ("*Instagram (" + $ig_status + "):*\n" + $ig)}},
                 {"type": "divider"},
                 {"type": "section", "text": {"type": "mrkdwn", "text": ("*Google Business Profile (post manually):*\n" + $gbp + "\n\n<https://business.google.com/posts|Open GBP Posts>")}}
               ]
             }' | curl -s -X POST "$SLACK_WEBHOOK" \
               -H "Content-Type: application/json" \
               -d @-
+
+      - name: Fail the run if a post did not go out
+        if: always()
+        env:
+          FB_OK: ${{ steps.fb.outputs.ok }}
+          IG_OK: ${{ steps.ig.outputs.ok }}
+        run: |
+          FAILED=0
+          [ "$FB_OK" = "true" ] || { echo "::error::Facebook video was not posted"; FAILED=1; }
+          [ "$IG_OK" = "true" ] || { echo "::error::Instagram Reel was not posted"; FAILED=1; }
+          exit $FAILED

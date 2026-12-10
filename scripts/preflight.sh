@@ -27,10 +27,25 @@ done
 # Every post listed in the sitemap must resolve.
 SITEMAP_PATHS=$(body "$BASE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<\/*loc>//g' \
   | sed 's|https://slantedstone.com||')
+# A brand-new post can 404 for a short while after a deploy: the new sitemap is
+# already being served while the new page has not reached every edge yet. Retry
+# before calling it a failure, so only a page that stays missing fails the run.
 while read -r p; do
   [ -z "$p" ] && continue
   c=$(code "$BASE$p")
-  [ "$c" = "200" ] && ok "sitemap $p → 200" || no "sitemap $p → $c"
+  tries=1
+  while [ "$c" != "200" ] && [ "$tries" -lt 4 ]; do
+    sleep 15
+    c=$(code "$BASE$p")
+    tries=$((tries+1))
+  done
+  if [ "$c" != "200" ]; then
+    no "sitemap $p → $c (after $tries tries)"
+  elif [ "$tries" -gt 1 ]; then
+    ok "sitemap $p → 200 (on try $tries)"
+  else
+    ok "sitemap $p → 200"
+  fi
 done <<< "$SITEMAP_PATHS"
 
 echo
