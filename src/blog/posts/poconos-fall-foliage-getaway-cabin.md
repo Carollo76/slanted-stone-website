@@ -53,4 +53,4 @@ Mornings are worth waking up for, too. Every window in the cabin frames forest v
 
 ---
 
-Ready to make it happen? Use code **INSIDER10** at checkout for 10% off your stay. [Book your stay](/) directly through our site for the best available rate, and feel free to reach out with any questions — we know this corner of the Poconos well and are happy to help you plan the perfect fall trip.
+Ready to make it happen? Use code **INSIDER10** at checkout for 10% off your stay. [Book your stay](/) directly through our site, and feel free to reach out with any questions — we know this corner of the Poconos well and are happy to help you plan the perfect fall trip.
