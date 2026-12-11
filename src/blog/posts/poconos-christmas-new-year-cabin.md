@@ -52,7 +52,7 @@ For a holiday week, the useful ones are the ski mountains. **Jack Frost and Big 
 
 ## Booking it
 
-Book direct and save 10% against the listing sites — the same house, the same calendar, without the platform's guest service fee on top. The [booking page](https://slantedstone.bookeddirectly.host/property/c72709?utm_content=christmas_page) shows live availability for the holiday dates.
+Book direct and save, plus 10% off with code INSIDER10 — the same house, the same calendar, without the platform's guest service fee on top. The [booking page](https://slantedstone.bookeddirectly.host/property/c72709?utm_content=christmas_page) shows live availability for the holiday dates.
 
 Two things worth knowing before you book. **This is not a pet-friendly house** — no dogs, including over the holidays. And the three-bedroom count is the permitted one: the fourth room is a converted office set up as a kids' bunk room, which is a genuinely good place to put four children and not somewhere to put two adults who were promised a bedroom.
 

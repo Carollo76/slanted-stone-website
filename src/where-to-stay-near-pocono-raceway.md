@@ -70,7 +70,7 @@ More detail on the [amenities page](/amenities/).
 
 **It works for families, too.** The bunk room gives the kids their own space, there are {{ property.bathrooms }} bathrooms, and nobody is sharing a wall with strangers.
 
-<div class="cta-inline"><a href="https://slantedstone.bookeddirectly.host/property/c72709?utm_content=lp_raceway_mid" target="_blank" rel="noopener noreferrer" class="btn-gold">Book Direct &amp; Save 10%</a></div>
+<div class="cta-inline"><a href="https://slantedstone.bookeddirectly.host/property/c72709?utm_content=lp_raceway_mid" target="_blank" rel="noopener noreferrer" class="btn-gold">Book Direct &amp; Save</a></div>
 
 ### When a hotel is the better call
 
@@ -95,4 +95,4 @@ We are an independent vacation rental and are not affiliated with Pocono Raceway
 
 ## Book direct
 
-Booking on this site goes straight to us, with no platform service fee, and saves 10% compared with the same stay on the big listing sites. You can check live availability and your exact total on the booking page.
+Booking on this site goes straight to us, with no platform service fee. Book direct and save, plus 10% off with code INSIDER10. You can check live availability and your exact total on the booking page.

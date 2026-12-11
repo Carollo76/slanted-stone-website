@@ -2,7 +2,7 @@
 layout: page-layout.html
 permalink: /chalet-rental-near-kalahari-resort/
 title: "Chalet Rental Near Kalahari Resort, Pocono Manor | Sleeps 8"
-description: "Private chalet 13 minutes from Kalahari Resort in Pocono Manor, PA. Sleeps 8 in 3 bedrooms with a hot tub, barrel sauna and game room. Book direct and save 10%."
+description: "Private chalet 13 minutes from Kalahari Resort in Pocono Manor, PA. Sleeps 8 in 3 bedrooms with a hot tub, barrel sauna and game room. Book direct and save, plus 10% off with code INSIDER10."
 h1: "Chalet Rental Near Kalahari Resort (Pocono Manor)"
 breadcrumb: "Chalet Rental Near Kalahari Resort"
 eyebrow: "13 minutes from Kalahari · Pocono Pines, PA"
@@ -48,7 +48,7 @@ The route follows PA-940 nearly the whole way, which keeps it simple when you ar
 
 See the full list on the [amenities page](/amenities/).
 
-<div class="cta-inline"><a href="https://slantedstone.bookeddirectly.host/property/c72709?utm_content=lp_kalahari_mid" target="_blank" rel="noopener noreferrer" class="btn-gold">Book Direct &amp; Save 10%</a></div>
+<div class="cta-inline"><a href="https://slantedstone.bookeddirectly.host/property/c72709?utm_content=lp_kalahari_mid" target="_blank" rel="noopener noreferrer" class="btn-gold">Book Direct &amp; Save</a></div>
 
 ## Why a private chalet beats a hotel room for families and groups
 
@@ -95,4 +95,4 @@ We are an independent vacation rental and are not affiliated with Kalahari Resor
 
 ## Book direct
 
-Booking on this site goes straight to us, with no platform service fee, and saves 10% compared with the same stay on the big listing sites. You can check live availability and your exact total on the booking page.
+Booking on this site goes straight to us, with no platform service fee. Book direct and save, plus 10% off with code INSIDER10. You can check live availability and your exact total on the booking page.
