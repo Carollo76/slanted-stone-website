@@ -78,4 +78,4 @@ The cabin's location in Pocono Pines puts you within easy reach of most of what 
 
 ## Ready to Book?
 
-If this sounds like the right fit for your group, don't wait — weekends at a **Pocono Pines vacation rental that sleeps 8** fill up fast, especially around the holidays. [Book your stay](/) directly through our site, and use code **INSIDER10** at checkout for 10% off your reservation. Direct bookings get the best rate, and you'll be dealing with the hosts, not a third-party platform. We'd love to have your group.
+If this sounds like the right fit for your group, don't wait — weekends at a **Pocono Pines vacation rental that sleeps 8** fill up fast, especially around the holidays. [Book your stay](/) directly through our site, and use code **INSIDER10** at checkout for 10% off your reservation. Book direct and you'll be dealing with the hosts, not a third-party platform. We'd love to have your group.
