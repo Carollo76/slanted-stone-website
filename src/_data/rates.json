@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "currency": "USD",
   "source": "PriceLabs listing 200887 (uplisting)",
   "coverage": "rolling-365",
@@ -7,7 +7,7 @@
   "disclaimer": "Nightly rates before fees and taxes. Final total is shown at checkout.",
   "checkinTime": "16:00",
   "checkoutTime": "10:00",
-  "lowestNightly": 202,
+  "lowestNightly": 215,
   "highestNightly": 900,
   "seasons": [
     {
@@ -62,9 +62,9 @@
       "key": "late",
       "label": "Late fall",
       "months": "November \u2013 mid December",
-      "from": 202,
+      "from": 280,
       "to": 900,
-      "typical": 453,
+      "typical": 462,
       "minStay": 2,
       "minStayMax": 3,
       "minStayLabel": "2\u20133",
