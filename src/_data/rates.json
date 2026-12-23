@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "currency": "USD",
   "source": "PriceLabs listing 200887 (uplisting)",
   "coverage": "rolling-365",
@@ -76,10 +76,10 @@
       "months": "18 December \u2013 2 January",
       "from": 477,
       "to": 900,
-      "typical": 669,
+      "typical": 683,
       "minStay": 2,
-      "minStayMax": 2,
-      "minStayLabel": "2",
+      "minStayMax": 3,
+      "minStayLabel": "2\u20133",
       "bookable": true
     }
   ]
